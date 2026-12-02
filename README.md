@@ -1,6 +1,6 @@
 # Kringel IT Solutions
 
-Landing en inglés, sin frameworks ni compilación. La presentación usa el video de montañas indicado en el prompt, Inter y una identidad de bordes rectos y azul. Se conservan las secciones de servicios, proceso, fundadores, preguntas frecuentes y contacto. Los archivos de producción están en `dist/`.
+Landing en inglés, sin frameworks ni compilación. La presentación usa Inter Tight, un brillo celeste dibujado en un canvas de 96×60, texto revelado por scroll, una navegación flotante y una sección oscura con la fotografía proporcionada en la referencia. Se conservan los servicios, proceso, fundadores, preguntas frecuentes y contacto. Los archivos de producción están en `dist/`.
 
 ## Vista local
 
@@ -28,4 +28,6 @@ Editar `dist/main.js` y completar la constante `bookingPage` con la URL HTTPS de
 
 ## Publicación
 
-El identificador de Sites está en `.openai/hosting.json`. Conservarlo al publicar nuevas versiones. `dist/` contiene la versión desplegable; `server.mjs` y `verify.mjs` solo sirven al desarrollo local. El sitio no incluye analítica, cookies de seguimiento ni formularios. Las fuentes se solicitan a Google Fonts y el video al enlace CloudFront proporcionado. Si el video no carga, hay un fondo CSS de respaldo; con movimiento reducido se muestra ese fondo sin animaciones de entrada.
+El identificador de Sites está en `.openai/hosting.json`. Conservarlo al publicar nuevas versiones. `dist/` contiene la versión desplegable; `server.mjs` y `verify.mjs` solo sirven al desarrollo local. El sitio no incluye analítica, cookies de seguimiento ni formularios. Inter Tight se solicita a Google Fonts y la fotografía al enlace Higgs proporcionado. El video anterior fue eliminado. El canvas tiene un fondo CSS de respaldo. Con movimiento reducido, todos los textos son visibles, se desactiva el scroll fijado y el fondo queda estático. La animación se suspende cuando la pestaña está oculta y cuando el panel oscuro ha cubierto el fondo.
+
+La grilla inicial muestra tecnologías de la experiencia de los fundadores; no representa clientes, partners ni respaldos comerciales.

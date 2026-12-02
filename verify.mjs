@@ -13,8 +13,9 @@ for (const [, path] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
   if (!/^(https?:|mailto:|tel:)/.test(path)) await access(new URL(path, dist));
 }
 new Script(await readFile(new URL('main.js', dist), 'utf8'), { filename: 'main.js' });
-assert.match(html, /<video class="bg-video" autoplay muted loop playsinline/);
-assert.match(html, /hf_20260808_075824_7c8a2ef3-826c-43ca-81a1-162429faa306\.mp4/);
+assert.match(html, /<canvas id="bg" width="96" height="60"/);
+assert.ok(!html.includes('<video'), 'The previous video hero must be removed.');
+assert.match(html, /Inter\+Tight/);
 const manifest = JSON.parse(await readFile(new URL('./.openai/hosting.json', import.meta.url), 'utf8'));
 assert.equal(manifest.static.directory, 'dist');
 assert.ok(manifest.project_id);
