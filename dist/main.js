@@ -8,6 +8,7 @@
   const colors = { white: [255,255,255], rim: [210,218,255], core: [143,213,241], ink: [11,29,58], accent: [63,124,255], highlight: [91,124,240] };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const canvas = document.querySelector('#bg');
+  const atmosphere = canvas.parentElement;
   const ctx = canvas.getContext('2d', { alpha: false });
   const nav = document.querySelector('#nav');
   const navCTA = nav.querySelector('.navcta');
@@ -15,10 +16,8 @@
   const row = document.querySelector('#row');
   const consultingImage = document.querySelector('#consulting-image');
   const keys = [
-    [0,.30,.34,.22],[.03,.45,.38,.26],[.08,.65,.38,.22],
-    [.18,.80,.38,.22],[.40,.95,.38,.19],[.66,1.05,.46,.16],
-    [.87,1.05,.66,.13],[1.15,1.10,.90,.10],
-    [1.43,1.30,1.60,.10],[1.8,2.40,3,.10]
+    [0,.30,.34,.22],[.20,.38,.38,.23],[.50,.44,.43,.24],
+    [.85,.42,.46,.26],[1.20,.36,.40,.28],[1.80,.30,.36,.28]
   ];
   const targetAt = q => {
     if (q >= keys.at(-1)[0]) return keys.at(-1).slice(1);
@@ -100,7 +99,7 @@
           nearest=Math.min(nearest,ex*ex+ey*ey);
         }
         let distance=Math.sqrt(nearest)*(px<boundary?-1:1)-.25;
-        const g=(1-smooth((distance+soft)/(2*soft)))*amount;
+        const g=(1-smooth((distance+soft)/(2*soft)))*amount*.72;
         const color=g<.38?mix(colors.white,colors.rim,smooth(g/.38)):mix(colors.rim,colors.core,smooth((g-.38)/.62));
         const index=(y*96+x)*4;
         image.data[index]=color[0];image.data[index+1]=color[1];image.data[index+2]=color[2];image.data[index+3]=255;
@@ -115,6 +114,8 @@
   function updateScroll() {
     q=Math.max(0,scrollY/innerHeight);
     target=targetAt(q);
+    // Fade a bounded highlight out of the hero instead of flooding the viewport.
+    atmosphere.style.opacity=String(motion?1-smooth(q/1.1):.55);
     splitTop=split.getBoundingClientRect().top;
     if (motion) {
       setNav(q>.85);
@@ -139,8 +140,8 @@
       cur.forEach((v,i)=>cur[i]+=(target[i]-v)*.12);
     }
     paint(heroChars,clamp(elapsed/1250),.35,colors.ink,colors.accent,colors.white);
-    // Once the navy panel covers the atmosphere, stop the idle animation.
-    if(splitTop>-innerHeight) { draw(time,inIntro?smooth(intro):1); requestFrame(); }
+    // The atmosphere no longer needs idle frames after its fade completes.
+    if(q<1.1 && splitTop>-innerHeight) { draw(time,inIntro?smooth(intro):1); requestFrame(); }
   }
   function requestFrame() { if(motion && !frame && !document.hidden) frame=requestAnimationFrame(tick); }
   function setMotion() {
@@ -151,6 +152,7 @@
       paint(heroChars,1,.35,colors.ink,colors.accent,colors.white);
       paint(darkChars,1,.35,colors.white,[143,230,244],[92,111,146]);
       consultingImage.style.transform='none';row.classList.add('visible');setNav(true);
+      atmosphere.style.opacity='.55';
       cur.splice(0,3,...targetAt(0));draw(0);
     } else {
       paint(heroChars,0,.35,colors.ink,colors.accent,colors.white);

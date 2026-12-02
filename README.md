@@ -1,6 +1,6 @@
 # Kringel IT Solutions
 
-Landing en inglés, sin frameworks ni compilación. La presentación usa Inter Tight, un brillo celeste dibujado en un canvas de 96×60, una navegación flotante y una sección oscura con la fotografía proporcionada en la referencia. El párrafo de compromiso es contenido estático visible desde la carga inicial, independiente del scroll. Las animaciones del hero y de la sección oscura se conservan. Los archivos de producción están en `dist/`.
+Landing en inglés, sin frameworks ni compilación. La presentación usa Inter Tight, un brillo celeste dibujado en un canvas de 96×60, una navegación flotante y una sección oscura con la fotografía proporcionada en la referencia. El brillo tiene tamaño e intensidad limitados y se desvanece al salir del hero, evitando cubrir toda la pantalla de celeste. El párrafo de compromiso es contenido estático visible desde la carga inicial, independiente del scroll; usa un fondo blanco con matices suaves, una frase principal y detalles secundarios con acentos azules. Las animaciones del hero y de la sección oscura se conservan. Los archivos de producción están en `dist/`.
 
 ## Vista local
 
