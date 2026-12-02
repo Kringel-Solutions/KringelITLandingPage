@@ -6,6 +6,12 @@
 
 Los retratos se muestran en un encuadre circular mediante CSS; sus archivos originales no fueron retocados.
 
+## Diagrama de arquitectura agrícola
+
+`dist/assets/agricultural-data-architecture.svg` es el diseño vectorial preparado para esta conversación, con la paleta de Kringel. Los símbolos de Azure provienen del paquete oficial `Azure_Public_Service_Icons_V25.zip` de Microsoft: https://learn.microsoft.com/en-us/azure/architecture/icons/. Se conservaron sus colores, proporciones y orientación, con los nombres de los productos junto a los símbolos. El símbolo de MCP proviene de https://raw.githubusercontent.com/modelcontextprotocol/docs/main/favicon.svg. Los símbolos genéricos de sensores, archivos, carga y API provienen de Lucide (licencia ISC).
+
+El archivo incluye los símbolos embebidos; no solicita imágenes a terceros. El diagrama muestra una arquitectura propuesta y no constituye evidencia de un despliegue o de resultados medidos.
+
 ## Prompt final de la imagen conceptual
 
 ```text

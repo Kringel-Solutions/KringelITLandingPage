@@ -11,7 +11,6 @@
   const ctx = canvas.getContext('2d', { alpha: false });
   const nav = document.querySelector('#nav');
   const navCTA = nav.querySelector('.navcta');
-  const statement = document.querySelector('#stmt');
   const split = document.querySelector('#split');
   const row = document.querySelector('#row');
   const consultingImage = document.querySelector('#consulting-image');
@@ -54,7 +53,6 @@
     return chars;
   };
   const heroChars = splitLetters(document.querySelector('#h1'));
-  const statementChars = splitLetters(statement);
   const darkChars = splitLetters(document.querySelector('#h2'));
   const lastPaint = new WeakMap();
   const paint = (chars,p,spread,final,accent,ghost) => {
@@ -119,10 +117,7 @@
     target=targetAt(q);
     splitTop=split.getBoundingClientRect().top;
     if (motion) {
-      const s=clamp((q-.69)/.74), p=clamp((q-.56)/2.03);
-      statement.style.transform=`translateY(${.205*(1-s)**2*innerHeight}px)`;
-      paint(statementChars,p,.16,colors.ink,colors.accent,colors.white);
-      setNav(p>.4);
+      setNav(q>.85);
       const p2=clamp((.8-splitTop/innerHeight)/.65);
       paint(darkChars,p2,.35,colors.white,[143,230,244],[92,111,146]);
       row.classList.toggle('visible',p2>.92);
@@ -154,9 +149,8 @@
     if(!motion) {
       cancelAnimationFrame(frame);frame=0;
       paint(heroChars,1,.35,colors.ink,colors.accent,colors.white);
-      paint(statementChars,1,.16,colors.ink,colors.accent,colors.white);
       paint(darkChars,1,.35,colors.white,[143,230,244],[92,111,146]);
-      statement.style.transform='none';consultingImage.style.transform='none';row.classList.add('visible');setNav(true);
+      consultingImage.style.transform='none';row.classList.add('visible');setNav(true);
       cur.splice(0,3,...targetAt(0));draw(0);
     } else {
       paint(heroChars,0,.35,colors.ink,colors.accent,colors.white);
