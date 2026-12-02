@@ -14,7 +14,7 @@
   const statement = document.querySelector('#stmt');
   const split = document.querySelector('#split');
   const row = document.querySelector('#row');
-  const ship = document.querySelector('#ship');
+  const consultingImage = document.querySelector('#consulting-image');
   const keys = [
     [0,.30,.34,.22],[.03,.45,.38,.26],[.08,.65,.38,.22],
     [.18,.80,.38,.22],[.40,.95,.38,.19],[.66,1.05,.46,.16],
@@ -126,7 +126,7 @@
       const p2=clamp((.8-splitTop/innerHeight)/.65);
       paint(darkChars,p2,.35,colors.white,[143,230,244],[92,111,146]);
       row.classList.toggle('visible',p2>.92);
-      ship.style.transform=`scale(${1.08-.08*clamp(1-splitTop/innerHeight)})`;
+      consultingImage.style.transform=`scale(${1.08-.08*clamp(1-splitTop/innerHeight)})`;
     }
     requestFrame();
   }
@@ -156,7 +156,7 @@
       paint(heroChars,1,.35,colors.ink,colors.accent,colors.white);
       paint(statementChars,1,.16,colors.ink,colors.accent,colors.white);
       paint(darkChars,1,.35,colors.white,[143,230,244],[92,111,146]);
-      statement.style.transform='none';ship.style.transform='none';row.classList.add('visible');setNav(true);
+      statement.style.transform='none';consultingImage.style.transform='none';row.classList.add('visible');setNav(true);
       cur.splice(0,3,...targetAt(0));draw(0);
     } else {
       paint(heroChars,0,.35,colors.ink,colors.accent,colors.white);
