@@ -1,16 +1,21 @@
 (() => {
   "use strict";
-  document.documentElement.classList.add("js");
-  const menu = document.querySelector(".menu-toggle");
-  const navigation = document.querySelector("#navigation");
+  // Calendar setup: paste the HTTPS booking URL when the agenda is ready.
+  const bookingPage = "";
+  const menu = document.querySelector(".nav__burger");
+  const navigation = document.querySelector("#mobile-menu");
   const closeMenu = () => {
-    navigation.dataset.open = "false";
+    navigation.hidden = true;
+    menu.classList.remove("is-open");
     menu.setAttribute("aria-expanded", "false");
+    menu.setAttribute("aria-label", "Open menu");
   };
   menu.addEventListener("click", () => {
     const open = menu.getAttribute("aria-expanded") !== "true";
     menu.setAttribute("aria-expanded", String(open));
-    navigation.dataset.open = String(open);
+    menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.classList.toggle("is-open", open);
+    navigation.hidden = !open;
   });
   navigation.addEventListener("click", (event) => {
     if (event.target.closest("a")) closeMenu();
@@ -21,12 +26,12 @@
       menu.focus();
     }
   });
-  window.matchMedia("(min-width: 641px)").addEventListener("change", closeMenu);
+  window.matchMedia("(min-width: 821px)").addEventListener("change", closeMenu);
 
   const dialog = document.querySelector("#booking-dialog");
   let bookingUrl = null;
   try {
-    const candidate = new URL(window.KRINGEL_CONFIG?.bookingUrl);
+    const candidate = new URL(bookingPage);
     if (candidate.protocol === "https:" && !candidate.username && !candidate.password) {
       bookingUrl = candidate.href;
     }

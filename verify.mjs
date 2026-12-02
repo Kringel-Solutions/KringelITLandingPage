@@ -12,7 +12,9 @@ for (const [, hash] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes
 for (const [, path] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
   if (!/^(https?:|mailto:|tel:)/.test(path)) await access(new URL(path, dist));
 }
-for (const file of ['app.js', 'config.js']) new Script(await readFile(new URL(file, dist), 'utf8'), { filename: file });
+new Script(await readFile(new URL('main.js', dist), 'utf8'), { filename: 'main.js' });
+assert.match(html, /<video class="bg-video" autoplay muted loop playsinline/);
+assert.match(html, /hf_20260808_075824_7c8a2ef3-826c-43ca-81a1-162429faa306\.mp4/);
 const manifest = JSON.parse(await readFile(new URL('./.openai/hosting.json', import.meta.url), 'utf8'));
 assert.equal(manifest.static.directory, 'dist');
 assert.ok(manifest.project_id);
