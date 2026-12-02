@@ -44,3 +44,4 @@
 @media(max-width:360px){.consulting-area{padding:16px 12px}.consulting-area strong{font-size:15px}.hero-intro{font-size:16px}}
 
 .founder-photo{display:block;width:112px;height:112px;flex-shrink:0;object-fit:cover;object-position:center;border-radius:50%;border:1px solid var(--line)}
+.footer-surface{position:relative;z-index:2;background:#fff}
