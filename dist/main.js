@@ -12,6 +12,7 @@
   const ctx = canvas.getContext('2d', { alpha: false });
   const nav = document.querySelector('#nav');
   const navCTA = nav.querySelector('.navcta');
+  const statement = document.querySelector('#statement');
   const split = document.querySelector('#split');
   const row = document.querySelector('#row');
   const consultingImage = document.querySelector('#consulting-image');
@@ -71,7 +72,7 @@
   const image = ctx?.createImageData(96,60);
   const cur = [-.3,.3,.1];
   let target = targetAt(0), q = 0, frame = 0, start = 0, motion = !reduced.matches && Boolean(ctx);
-  let splitTop = 0;
+  let splitTop = 0, atmosphereVisible = true;
   function draw(t, amount = 1) {
     if (!ctx) return;
     const aspect = innerWidth/innerHeight;
@@ -113,10 +114,15 @@
   };
   function updateScroll() {
     q=Math.max(0,scrollY/innerHeight);
+    const entrance=smooth((innerHeight-statement.getBoundingClientRect().top)/innerHeight);
     target=targetAt(q);
-    // Fade a bounded highlight out of the hero instead of flooding the viewport.
-    atmosphere.style.opacity=String(motion?1-smooth(q/1.1):.55);
+    target[0]+=.16*entrance;
+    target[1]+=.04*entrance;
     splitTop=split.getBoundingClientRect().top;
+    // Share the glow with the statement at lower intensity, then fade into navy.
+    const exit=smooth((innerHeight*.2-splitTop)/(innerHeight*.2));
+    atmosphereVisible=splitTop>0;
+    atmosphere.style.opacity=String(motion?(1-.7*entrance)*(1-exit):.55);
     if (motion) {
       setNav(q>.85);
       const p2=clamp((.8-splitTop/innerHeight)/.65);
@@ -140,8 +146,8 @@
       cur.forEach((v,i)=>cur[i]+=(target[i]-v)*.12);
     }
     paint(heroChars,clamp(elapsed/1250),.35,colors.ink,colors.accent,colors.white);
-    // The atmosphere no longer needs idle frames after its fade completes.
-    if(q<1.1 && splitTop>-innerHeight) { draw(time,inIntro?smooth(intro):1); requestFrame(); }
+    // Keep the statement's glow moving even when the visitor stops scrolling.
+    if(atmosphereVisible) { draw(time,inIntro?smooth(intro):1); requestFrame(); }
   }
   function requestFrame() { if(motion && !frame && !document.hidden) frame=requestAnimationFrame(tick); }
   function setMotion() {
