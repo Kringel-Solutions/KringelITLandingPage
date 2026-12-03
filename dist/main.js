@@ -186,7 +186,7 @@
     if (candidate.protocol === "https:" && !candidate.username && !candidate.password) {
       bookingUrl = candidate.href;
     }
-  } catch { /* An empty calendar URL uses the honest LinkedIn fallback. */ }
+  } catch { /* An empty calendar URL offers the company email and founder profiles. */ }
   for (const link of document.querySelectorAll("[data-booking]")) {
     if (bookingUrl) {
       link.href = bookingUrl;
@@ -201,7 +201,7 @@
     }
   }
   if (bookingUrl) {
-    document.querySelector("[data-calendar-status]").textContent = "Choose a time on our calendar, or connect with either founder on LinkedIn.";
+    document.querySelector("[data-calendar-status]").textContent = "Choose a time on our calendar, email us, or connect with either founder on LinkedIn.";
   }
   document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {

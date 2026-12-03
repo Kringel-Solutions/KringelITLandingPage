@@ -45,6 +45,11 @@
 
 .founder-photo{display:block;width:112px;height:112px;flex-shrink:0;object-fit:cover;object-position:center;border-radius:50%;border:1px solid var(--line)}
 .footer-surface{position:relative;z-index:2;background:#fff}
+.contact-email{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;padding-block:8px;margin-top:10px;font-size:18px;font-weight:500;line-height:1.5;color:#fff}
+.contact-email .icon{width:20px;height:20px}.contact-email span,.email-button span{min-width:0;overflow-wrap:anywhere}
+.email-button{max-width:100%;white-space:normal}.site-footer{flex-wrap:wrap}
+.footer-email{font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+@media(max-width:600px){.contact-email{font-size:16px}.footer-email{order:3;flex-basis:100%;padding-top:4px}}
 
 .case-study-section{padding:104px 0;background:#fff}
 .case-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:48px}
