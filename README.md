@@ -18,7 +18,7 @@ npm run check
 
 ## Conectar la agenda
 
-Editar `dist/main.js` y completar la constante `bookingPage` con la URL HTTPS de Calendly, Cal.com, Microsoft Bookings u otra agenda. Todos los botones de reuniones pasarán a abrir esa página y el mensaje de agenda pendiente se actualizará automáticamente. Mientras la URL esté vacía, los botones abren un diálogo que explica la disponibilidad pendiente y ofrece enlaces reales a los dos perfiles de LinkedIn. No se simulan reservas ni se recopilan datos.
+Editar `dist/main.js` y completar la constante `bookingPage` con la URL HTTPS de Calendly, Cal.com, Microsoft Bookings u otra agenda. Todos los botones de reuniones pasarán a abrir esa página y el mensaje de agenda pendiente se actualizará automáticamente. Mientras la URL esté vacía, los botones abren un diálogo que explica la disponibilidad pendiente y ofrece el email corporativo info@kringelsolutions.com. No se simulan reservas ni se recopilan datos.
 
 ## Contenido pendiente
 

@@ -184,7 +184,7 @@
     if (candidate.protocol === "https:" && !candidate.username && !candidate.password) {
       bookingUrl = candidate.href;
     }
-  } catch { /* An empty calendar URL uses the honest LinkedIn fallback. */ }
+  } catch { /* An empty calendar URL uses the email fallback. */ }
   for (const link of document.querySelectorAll("[data-booking]")) {
     if (bookingUrl) {
       link.href = bookingUrl;
@@ -199,7 +199,7 @@
     }
   }
   if (bookingUrl) {
-    document.querySelector("[data-calendar-status]").textContent = "Choose a time on our calendar, or connect with either founder on LinkedIn.";
+    document.querySelector("[data-calendar-status]").textContent = "Choose a time on our calendar, or email us at info@kringelsolutions.com.";
   }
   document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
