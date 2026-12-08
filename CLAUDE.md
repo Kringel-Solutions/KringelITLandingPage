@@ -39,4 +39,4 @@ npm run dev    # serve dist/ at http://127.0.0.1:4173; PORT overrides
 
 ## Deployment
 
-OpenAI Sites serves `dist/`. Preserve `project_id` and `static.directory` in `.openai/hosting.json`. `server.mjs` and verification scripts are development tools and are not deployed. Canonical and social URLs use the existing `chatgpt.site` origin until a custom domain is configured; update `origin` in `build.mjs` and regenerate if that changes.
+Vercel serves `dist/` as a static site at `https://kringelsolutions.com`, with `www` redirecting to the apex. `vercel.json` sets no framework, runs `npm run build`, and serves `dist/`; without it Vercel runs `dist/main.js` as a Node function and every request fails. The domain's DNS is managed at Hostinger: keep its MX and SPF records, which carry the corporate email. Preserve `project_id` and `static.directory` in `.openai/hosting.json`; `verify.mjs` checks them. `server.mjs` and verification scripts are development tools and are not deployed. Canonical and social URLs use `origin` in `build.mjs`; if the domain changes, update it and regenerate.

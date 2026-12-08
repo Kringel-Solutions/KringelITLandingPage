@@ -124,7 +124,7 @@ export const content = {
   },
 };
 
-const origin = 'https://kringel-it-solutions.etherealcity4.chatgpt.site';
+const origin = 'https://kringelsolutions.com';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
 const list = items => `<ul class="check-list">${items.map(item => `<li>${escape(item)}</li>`).join('')}</ul>`;
