@@ -58,7 +58,7 @@ export const content = {
     privacyTitle: 'Privacidad y contacto', privacyIntro: 'Información sobre esta web y los canales que utilizás para contactarnos.', privacyBlocks: [
       ['Contacto por correo', 'Los enlaces de contacto abren tu aplicación de correo. Este sitio no envía un formulario ni guarda tu mensaje. Si nos escribís, recibimos los datos que incluyas para responder la consulta y coordinar la conversación. Evitá enviar credenciales o información confidencial en el primer contacto.'],
       ['Servicios y enlaces externos', 'La tipografía se aloja en este sitio. Las fotos y los diagramas también se sirven desde aquí. Si abrís LinkedIn o un servicio de agenda, se aplican las condiciones y políticas de ese proveedor. El alojamiento puede procesar datos técnicos de conexión para servir y proteger la web.'],
-      ['Medición y almacenamiento', 'Esta versión no incorpora analítica de marketing, cookies de seguimiento ni almacenamiento local del navegador. El idioma se identifica por la dirección de la página.'],
+      ['Medición y almacenamiento', 'Usamos Vercel Web Analytics para conocer de forma agregada cuántas visitas recibe el sitio: páginas vistas, sitio de origen, país y tipo de dispositivo. Esta medición no usa cookies ni almacenamiento local del navegador; Vercel procesa datos técnicos de la conexión para generar las estadísticas. No incorporamos analítica de marketing ni cookies de seguimiento. El idioma se identifica por la dirección de la página.'],
       ['Consultas sobre tus datos', 'Podés escribir a info@kringelsolutions.com para consultar sobre el tratamiento de la información que nos hayas enviado o solicitar su eliminación.'],
     ], back: 'Volver al inicio',
   },
@@ -118,7 +118,7 @@ export const content = {
     privacyTitle: 'Privacy and contact', privacyIntro: 'Information about this website and the channels you use to contact us.', privacyBlocks: [
       ['Email contact', 'Contact links open your email app. This website does not submit a form or store your message. If you email us, we receive the information you include to respond to your inquiry and arrange a conversation. Please avoid sharing credentials or confidential information in your first message.'],
       ['External services and links', 'Typography is hosted on this website. Photos and diagrams are served from here too. If you open LinkedIn or a scheduling service, that provider’s terms and privacy policy apply. Hosting may process technical connection data to serve and protect the website.'],
-      ['Measurement and storage', 'This version does not include marketing analytics, tracking cookies, or browser local storage. The language is identified by the page address.'],
+      ['Measurement and storage', 'We use Vercel Web Analytics to see aggregate visit statistics: pages viewed, referring site, country, and device type. This measurement uses no cookies or browser local storage; Vercel processes technical connection data to produce the statistics. We do not use marketing analytics or tracking cookies. The language is identified by the page address.'],
       ['Questions about your data', 'You can email info@kringelsolutions.com to ask about the information you have sent us or request its deletion.'],
     ], back: 'Back to home',
   },
@@ -156,7 +156,7 @@ function head(c, lang, privacy = false) {
 <meta property="og:image" content="${origin}/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kringel IT Solutions — Architecture, modernization &amp; automation">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${origin}/social-card.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css"><script src="main.js" defer></script>${privacy ? '' : '<script src="flow.js" defer></script>'}
+<link rel="stylesheet" href="styles.css"><script src="main.js" defer></script>${privacy ? '' : '<script src="flow.js" defer></script>'}<script src="/_vercel/insights/script.js" defer></script>
 </head>`;
 }
 

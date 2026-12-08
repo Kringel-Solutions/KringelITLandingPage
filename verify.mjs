@@ -11,7 +11,7 @@ for (const [file,lang] of [['index.html','es'],['en.html','en'],['privacidad.htm
   assert.equal(new Set(ids).size,ids.length,`${file}: unique IDs`);
   for (const [,hash] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(hash),`${file}: missing anchor ${hash}`);
   for (const [,path] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
-    if (!/^(https?:|mailto:|tel:)/.test(path)) await access(new URL(path,dist));
+    if (!/^(https?:|mailto:|tel:|\/_vercel\/)/.test(path)) await access(new URL(path,dist));
   }
   for (const [,idList] of html.matchAll(/(?:aria-labelledby|aria-controls)="([^"]+)"/g)) {
     for (const id of idList.split(' ')) assert.ok(ids.includes(id),`${file}: missing accessibility target ${id}`);
@@ -20,6 +20,7 @@ for (const [file,lang] of [['index.html','es'],['en.html','en'],['privacidad.htm
   assert.match(html,/hreflang="es"/);
   assert.match(html,/hreflang="en"/);
   assert.match(html,/social-card\.png/);
+  assert.match(html,/<script src="\/_vercel\/insights\/script\.js" defer><\/script>/,`${file}: Vercel Web Analytics`);
   assert.ok(!/\b(?:TODO|lorem ipsum|coming soon|example\.com)\b/i.test(html),`${file}: unfinished copy`);
   assert.ok(!html.includes('fonts.googleapis.com'),`${file}: fonts served locally`);
   if (file==='index.html'||file==='en.html') {

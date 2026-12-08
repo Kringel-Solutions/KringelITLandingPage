@@ -35,7 +35,7 @@ npm run dev    # serve dist/ at http://127.0.0.1:4173; PORT overrides
 - Preserve the original founder photos without retouching. Record new imagery provenance in `IMAGE_ASSETS.md`.
 - The active contact is `info@kringelsolutions.com`. Founder LinkedIn links are professional profile references, not the primary inquiry channel.
 - `bookingPage` in `dist/main.js` stays empty until a real HTTPS scheduling URL is supplied. The calendar option remains hidden while empty. Do not simulate bookings or message delivery.
-- No marketing analytics, tracking cookies, forms, or browser local storage are included.
+- The only measurement is Vercel Web Analytics: cookieless, aggregate, loaded from `/_vercel/insights/script.js` on all four pages, and disclosed on both privacy pages. It records data only while Analytics is enabled in the Vercel project. No marketing analytics, tracking cookies, forms, or browser local storage are included. Update the privacy copy in `build.mjs` before changing any measurement.
 
 ## Deployment
 

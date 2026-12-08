@@ -41,7 +41,7 @@ El selector ES/EN conserva el ancla actual. Los documentos tienen metadatos por 
 
 La web se publica en Vercel en `https://kringelsolutions.com`; `www` redirige al dominio principal. `vercel.json` indica que es un sitio estático: ejecuta `npm run build` y sirve `dist/`. El DNS del dominio se gestiona en Hostinger; sus registros MX y SPF sostienen el correo corporativo y no deben modificarse. Conservar el `project_id` de `.openai/hosting.json`. `npm run check` verifica las cuatro páginas, anclas, archivos locales, referencias de accesibilidad, sintaxis, metadatos, contacto, PNG y manifiesto.
 
-La web no incorpora formularios, analítica de marketing, cookies de seguimiento ni almacenamiento local del navegador. Las páginas de privacidad describen los canales actuales y el alojamiento. No se inventaron razón social, domicilio legal, certificaciones, teléfono ni testimonios.
+La única medición es Vercel Web Analytics: estadísticas agregadas, sin cookies ni almacenamiento local, cargadas desde `/_vercel/insights/script.js` e informadas en las páginas de privacidad. Solo recoge datos con Analytics activado en el proyecto de Vercel. La web no incorpora formularios, analítica de marketing, cookies de seguimiento ni almacenamiento local del navegador. Las páginas de privacidad describen los canales actuales y el alojamiento. No se inventaron razón social, domicilio legal, certificaciones, teléfono ni testimonios.
 
 Quedan para cuando los fundadores dispongan de los datos: URL y disponibilidad de agenda y datos de la entidad que contrata. Si cambia el dominio, actualizar `origin` en `build.mjs`, regenerar las páginas y verificar sus metadatos.
 
