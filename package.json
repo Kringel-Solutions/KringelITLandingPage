@@ -3,5 +3,5 @@
   "version": "1.0.0",
   "private": true,
   "description": "Bilingual Kringel IT Solutions marketing landing page",
-  "scripts": { "dev": "node server.mjs", "build": "node build.mjs", "check": "node verify.mjs" }
+  "scripts": { "dev": "node server.mjs", "build": "node build.mjs", "check": "node verify.mjs && node verify-flow.mjs" }
 }

@@ -14,3 +14,47 @@
 @media(max-width:700px){.section{padding-block:58px}h2{font-size:35px}.section-heading{margin-bottom:28px}.section-heading>p:last-child{font-size:17px}.nav{min-height:62px;top:10px;margin-top:10px;padding:8px 12px 8px 18px;gap:12px}.brand{font-size:23px}.brand-mark{width:31px;height:31px}.brand-sub{font-size:12px}.nav-cta{display:none}.nav-actions{gap:12px}.hero{margin-top:-72px;padding-top:72px}.hero-inner{display:block;padding-top:42px;padding-bottom:32px}.hero h1{font-size:clamp(38px,7.5vw,51px);max-width:19ch}.hero-intro{font-size:18px;margin-top:22px;max-width:50ch}.hero-actions{margin-top:24px}.hero-note{font-size:14px;margin-top:14px}.route-panel{margin-top:30px;border-radius:20px;padding:24px}.route-panel-title{margin-bottom:20px}.route h2{max-width:none;font-size:27px}.route{padding-left:40px}.route>.icon{display:block;width:24px;height:24px}.route+.route{margin-top:23px;padding-top:23px}.route+.route>.icon{top:23px}.route>p:not(.route-label){max-width:45ch}.route .text-link{margin-top:13px}.trust-inner{gap:13px;padding-block:20px}.trust-inner p{font-size:14px}.trust-inner p+p{padding-left:14px}.service-grid{grid-template-columns:1fr;gap:20px}.service-card{padding:28px 25px}.service-card h3{font-size:31px}.service-intro{min-height:0}.offer-grid{grid-template-columns:1fr}.offer-card{padding:28px 25px}.offer-card:last-child{display:flex;grid-column:auto}.offer-card:last-child>.check-list{margin-top:20px;margin-bottom:25px}.offer-card:last-child>.text-link{margin-top:auto}.pricing-note{display:block}.pricing-note h3{font-size:25px}.pricing-note .button{margin-top:22px}.case-heading{display:block}.case-heading>div+div{margin-top:24px}.case-heading h2{font-size:37px;max-width:22ch}.case-story{grid-template-columns:1fr;gap:26px;margin-top:28px}.case-story p{margin-top:12px}.case-flow{padding:23px}.case-flow ol{grid-template-columns:1fr;gap:23px}.case-flow strong{font-size:20px}.case-flow span{font-size:15px}.case-example blockquote{font-size:25px}.method-grid{grid-template-columns:1fr 1fr;gap:28px 23px}.method-grid h3{font-size:24px}.method-grid p{margin-top:11px}.founder-grid{grid-template-columns:1fr;gap:38px}.founder+.founder{border-top:1px solid var(--line);padding-top:32px}.founder-top{margin-bottom:20px}.founder-role{font-size:17px}.faq-section{grid-template-columns:1fr;gap:26px}.faq-section h2{max-width:none}.contact-section{padding-bottom:40px}.contact-panel{grid-template-columns:1fr;gap:30px;padding:32px 25px;border-radius:22px}.contact-panel h2{font-size:38px}.contact-address{border-left:0;border-top:1px solid #ffffff30;padding-left:0;padding-top:26px}.email-address{font-size:23px}.contact-address>p:not(.copy-status){margin-top:16px}.site-footer{padding-top:25px;gap:25px}.site-footer>div:not(.footer-links){max-width:100%}.footer-links{flex-direction:column;align-items:flex-start;gap:12px}.privacy-content{padding-block:25px 60px}}
 @media(max-width:380px){.brand{font-size:21px;gap:7px}.brand-mark{width:28px;height:28px}.nav{padding-left:14px;padding-right:8px}.nav-actions{gap:6px}.language-switch{gap:4px}.hero h1{font-size:37px}.hero-actions{align-items:flex-start;flex-direction:column;gap:18px}.route-panel{padding:22px 20px}.route{padding-left:0}.route>.icon{display:none}.trust-inner{grid-template-columns:1fr;gap:12px}.trust-inner p+p{padding-left:0;border-left:0}.trust-inner p{display:flex;flex-wrap:wrap;gap:0 6px}.service-card h3{font-size:29px}.method-grid{grid-template-columns:1fr}.email-address{font-size:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Original flowing light field, shared by the light sections of the page. */
+:root{--body:#42546d}
+.atmo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 62% 48% at 45% 0%,#cbeaf8 0%,#edf0ff 55%,#fff 100%)}
+.atmo canvas{display:block;width:100%;height:100%}
+main,.site-footer{position:relative;z-index:1}
+.hero{background:transparent}
+.trust-strip{background:#ffffffc9}
+.offers-section,.founders-section{background:#f7f9fcc9}
+.hero .eyebrow,#expertise>.section-heading .eyebrow,.method-section .eyebrow,.faq-section .eyebrow{color:#304fae}
+
+/* A prominent, native disclosure for the architecture diagram. */
+.technical-details{margin-top:32px;border:1px solid #8fe1d2;border-radius:20px;background:#142b48;overflow:hidden;box-shadow:0 12px 34px #06152b26}
+.technical-details summary{display:flex;align-items:center;justify-content:initial;gap:20px;padding:25px 28px;background:#b7f1e3;color:var(--ink);list-style:none;transition:background .2s}
+.technical-details summary:hover{background:#d0faee}
+.technical-details summary:focus-visible{outline:3px solid #fff;outline-offset:-7px}
+.diagram-symbol{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:50px;height:50px;border:1px solid #75baad;border-radius:14px;background:#ffffff59}
+.technical-details summary .diagram-symbol .icon{width:27px;height:27px;color:#1f595c}
+.diagram-copy{flex:1;min-width:0}
+.diagram-copy strong{display:block;font-size:23px;font-weight:500;line-height:1.25;letter-spacing:-.02em}
+.diagram-copy>span{display:block;margin-top:8px;font-size:16px;font-weight:400;line-height:1.5;color:#28505c;max-width:60ch}
+.diagram-toggle{display:inline-flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0;padding:12px 17px;min-height:48px;background:var(--ink);color:#fff;border-radius:999px;font-size:15px;line-height:1.4}
+.technical-details summary .diagram-toggle .icon{width:20px;height:20px;color:#a2eee0;transition:transform .2s}
+.diagram-hide{display:none}
+.technical-details[open] .diagram-show{display:none}
+.technical-details[open] .diagram-hide{display:inline}
+.technical-details[open]>summary .diagram-symbol .icon{transform:none}
+.technical-details>div{padding:24px 28px 28px}
+@media(max-width:700px){
+ .technical-details summary{flex-wrap:wrap;gap:16px;padding:23px}
+ .diagram-symbol{width:44px;height:44px;border-radius:12px}
+ .diagram-copy{flex-basis:calc(100% - 60px)}
+ .diagram-copy strong{font-size:21px}
+ .diagram-toggle{margin-left:60px;max-width:calc(100% - 60px)}
+ .technical-details>div{padding:23px}
+}
+@media(max-width:380px){
+ .technical-details summary{padding:20px;gap:14px}
+ .diagram-symbol{display:none}
+ .diagram-copy{flex-basis:100%}
+ .diagram-toggle{margin-left:0;max-width:100%}
+ .technical-details>div{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){.atmo canvas{display:none}}

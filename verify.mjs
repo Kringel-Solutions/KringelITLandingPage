@@ -35,6 +35,7 @@ for (const [file,lang] of [['index.html','es'],['en.html','en'],['privacidad.htm
 const css = await readFile(new URL('styles.css',dist),'utf8');
 for (const [,path] of css.matchAll(/url\(['"]?([^'"()]+)['"]?\)/g)) await access(new URL(path,dist));
 new Script(await readFile(new URL('main.js',dist),'utf8'),{filename:'main.js'});
+new Script(await readFile(new URL('flow.js',dist),'utf8'),{filename:'flow.js'});
 const png = await readFile(new URL('social-card.png',dist));
 assert.equal(png.subarray(1,4).toString(),'PNG');
 assert.equal(png.readUInt32BE(16),1200);

@@ -2,6 +2,10 @@
 
 Landing estática en español e inglés, sin dependencias de ejecución ni framework. Mantiene la marca azul/marino y turquesa, Inter Tight y las fotos originales de los fundadores. El mensaje principal es visible desde la carga inicial, sin animación de revelado.
 
+El fondo recupera el flujo luminoso de la versión original: `dist/flow.js` dibuja un canvas de 96 × 60 ampliado al viewport. La forma se adapta al scroll y conserva una oscilación suave al detenerse. Se comparte entre las secciones claras, con fondos translúcidos en los bloques secundarios y los bloques oscuros opacos. El render se limita a 30 fps, se suspende cuando la pestaña está oculta o el caso oscuro cubre la pantalla, y respeta `prefers-reduced-motion` con un fondo CSS estático. No anima ni oculta textos. Las páginas de privacidad no cargan este efecto.
+
+El diagrama técnico se despliega con un `<details>` nativo: su control tiene fondo turquesa, icono de arquitectura, descripción del flujo sensores/SCADA/agentes y una indicación que cambia entre mostrar y cerrar en ambos idiomas. Funciona con teclado y sin JavaScript.
+
 ## Desarrollo
 
 Requiere Node.js 18 o posterior.
