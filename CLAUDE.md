@@ -1,0 +1,42 @@
+# CLAUDE.md
+
+Guidance for Claude Code when working with this repository. See `README.md` for the current product decisions and publication notes.
+
+## Project and commands
+
+Marketing landing page for Kringel IT Solutions. The site is bilingual: Spanish at `dist/index.html` and English at `dist/en.html`, with corresponding privacy pages. No framework, bundler, or runtime dependencies. Requires Node.js 18+; no install step is needed.
+
+```bash
+npm run build  # generate both languages and privacy pages from build.mjs
+npm run check  # verify.mjs and verify-flow.mjs
+npm run dev    # serve dist/ at http://127.0.0.1:4173; PORT overrides
+```
+
+## Source ownership
+
+- Edit translated copy and HTML structure in `build.mjs`, which shares one template between both languages. Regenerate with `npm run build`; do not hand-edit generated HTML.
+- Edit `dist/styles.css`, `dist/main.js`, and `dist/flow.js` directly. These are source files served without bundling. Both scripts are classic-script IIFEs, not ES modules.
+- `dist/main.js` controls the mobile menu, email copying, language links that preserve the current section, and the optional calendar URL.
+- `dist/flow.js` renders the original curved light field in a 96 × 60 canvas. It follows scroll progress, retains gentle idle motion, limits rasterization to 30 fps, pauses for hidden tabs and full-screen opaque case content, and respects reduced motion with a static CSS fallback. Keep text visible independently of animation. Privacy pages do not load the effect.
+- The architecture diagram uses native `<details>` and a prominent mint `<summary>` with bilingual show/close labels. Keep keyboard operation and no-JavaScript behavior intact.
+- Inter Tight is hosted locally in `dist/assets/`, with its license. `social-card.ps1` regenerates the 1200 × 630 social PNG on Windows.
+
+## Checks
+
+`verify.mjs` checks all four HTML pages: language, one H1, unique IDs, working anchors and local assets, accessibility references, canonical/hreflang metadata, public copy, corporate contact, and preserved hosting identity. It also checks script syntax and the social PNG dimensions.
+
+`verify-flow.mjs` exercises scroll and idle animation, frame limiting, visibility pause/resume, reduced-motion changes, and unavailable-canvas fallbacks. Use browser review for layout and disclosure changes.
+
+## Content constraints
+
+- Architecture/modernization and processes/automation have equal priority. Their deliverables stay visible. Technologies support the founders' experience rather than define the entire consultancy.
+- Engagements cover platform assessment, process assessment, and ongoing guidance/implementation. Fees are agreed after discussing scope; do not invent prices.
+- The agricultural client example is authorized for publication: architecture designed with an MVP currently used by the client. The diagram describes the design. Do not invent metrics, testimonials, client names, or a claim that every designed component is deployed.
+- Preserve the original founder photos without retouching. Record new imagery provenance in `IMAGE_ASSETS.md`.
+- The active contact is `info@kringelsolutions.com`. Founder LinkedIn links are professional profile references, not the primary inquiry channel.
+- `bookingPage` in `dist/main.js` stays empty until a real HTTPS scheduling URL is supplied. The calendar option remains hidden while empty. Do not simulate bookings or message delivery.
+- No marketing analytics, tracking cookies, forms, or browser local storage are included.
+
+## Deployment
+
+OpenAI Sites serves `dist/`. Preserve `project_id` and `static.directory` in `.openai/hosting.json`. `server.mjs` and verification scripts are development tools and are not deployed. Canonical and social URLs use the existing `chatgpt.site` origin until a custom domain is configured; update `origin` in `build.mjs` and regenerate if that changes.
