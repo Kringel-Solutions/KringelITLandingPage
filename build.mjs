@@ -60,6 +60,8 @@ export const content = {
       ['Contacto por correo', 'Los enlaces de contacto abren tu aplicación de correo. Este sitio no envía un formulario ni guarda tu mensaje. Si nos escribís, recibimos los datos que incluyas para responder la consulta y coordinar la conversación. Evitá enviar credenciales o información confidencial en el primer contacto.'],
       ['Servicios y enlaces externos', 'La tipografía se aloja en este sitio. Las fotos y los diagramas también se sirven desde aquí. Si abrís LinkedIn, se aplican las condiciones y políticas de ese proveedor. El alojamiento puede procesar datos técnicos de conexión para servir y proteger la web.'],
       ['Medición y almacenamiento', 'Usamos Vercel Web Analytics para conocer de forma agregada cuántas visitas recibe el sitio: páginas vistas, sitio de origen, país y tipo de dispositivo. Esta medición no usa cookies ni almacenamiento local del navegador; Vercel procesa datos técnicos de la conexión para generar las estadísticas. No incorporamos analítica de marketing ni cookies de seguimiento. El idioma se identifica por la dirección de la página.'],
+      ['Proveedores y transferencias internacionales', ['Dos proveedores tratan datos por cuenta nuestra: Vercel Inc., que aloja la web y presta Vercel Web Analytics, y Hostinger, que presta el servicio de correo de info@kringelsolutions.com.', 'Vercel Inc. tiene sede en Estados Unidos, por lo que algunos datos técnicos de la conexión pueden tratarse fuera del Espacio Económico Europeo. Esas transferencias se amparan en las garantías de su acuerdo de tratamiento de datos, como las cláusulas contractuales tipo aprobadas por la Comisión Europea o el Marco de Privacidad de Datos UE-EE. UU.']],
+      ['Conservación', 'Conservamos los correos que nos enviás mientras sean necesarios para responder tu consulta y dar seguimiento a la conversación. Si se inicia una relación comercial, los conservamos durante los plazos que exijan las obligaciones legales y contractuales aplicables. Cuando dejan de ser necesarios, los eliminamos.'],
       ['Tus derechos', ['Usamos los datos que nos enviás para responder tu consulta y, si corresponde, preparar una propuesta. Lo hacemos a partir de tu solicitud y de nuestro interés legítimo en atender los contactos que recibimos.', 'Podés pedirnos acceso a tus datos, su rectificación o eliminación, la limitación de su uso, oponerte al tratamiento o solicitar su portabilidad, escribiendo a {{MAIL}}.', 'Si considerás que el tratamiento no cumple la normativa, podés presentar una reclamación ante la Inspección de Protección de Datos de Estonia (Andmekaitse Inspektsioon, {{AKI}}) o ante la autoridad de protección de datos de tu país.']],
     ], back: 'Volver al inicio',
   },
@@ -121,6 +123,8 @@ export const content = {
       ['Email contact', 'Contact links open your email app. This website does not submit a form or store your message. If you email us, we receive the information you include to respond to your inquiry and arrange a conversation. Please avoid sharing credentials or confidential information in your first message.'],
       ['External services and links', 'Typography is hosted on this website. Photos and diagrams are served from here too. If you open LinkedIn, that provider’s terms and privacy policy apply. Hosting may process technical connection data to serve and protect the website.'],
       ['Measurement and storage', 'We use Vercel Web Analytics to see aggregate visit statistics: pages viewed, referring site, country, and device type. This measurement uses no cookies or browser local storage; Vercel processes technical connection data to produce the statistics. We do not use marketing analytics or tracking cookies. The language is identified by the page address.'],
+      ['Service providers and international transfers', ['Two providers process data on our behalf: Vercel Inc., which hosts the website and provides Vercel Web Analytics, and Hostinger, which provides the email service for info@kringelsolutions.com.', 'Vercel Inc. is based in the United States, so some technical connection data may be processed outside the European Economic Area. These transfers rely on the safeguards in its data processing agreement, such as the standard contractual clauses approved by the European Commission or the EU-US Data Privacy Framework.']],
+      ['Retention', 'We keep the emails you send us for as long as needed to answer your enquiry and follow up on the conversation. If a business relationship begins, we keep them for the periods required by applicable legal and contractual obligations. When they are no longer needed, we delete them.'],
       ['Your rights', ['We use the data you send us to answer your enquiry and, where relevant, to prepare a proposal. We do so at your request and on the basis of our legitimate interest in responding to the enquiries we receive.', 'You can ask us for access to your data, its correction or deletion, restriction of its use, object to its processing or request its portability by writing to {{MAIL}}.', 'If you believe the processing does not comply with data protection law, you can lodge a complaint with the Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon, {{AKI}}) or with the data protection authority in your country.']],
     ], back: 'Back to home',
   },
@@ -158,16 +162,28 @@ function head(c, lang, privacy = false) {
 <meta property="og:image" content="${origin}/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kringel IT Solutions — Architecture, modernization &amp; automation">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${origin}/social-card.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css"><script src="main.js" defer></script>${privacy ? '' : '<script src="flow.js" defer></script>'}<script src="/_vercel/insights/script.js" defer></script>
+<link rel="stylesheet" href="styles.css"><script src="main.js" defer></script>${privacy ? '' : '<script src="flow.js" defer></script>'}<script src="/_vercel/insights/script.js" defer></script>${privacy ? '' : organization(c)}
 </head>`;
+}
+
+// Structured data is a non-executable data block, so it stays compatible with a CSP that forbids inline scripts.
+function organization(c) {
+  const data = {
+    '@context': 'https://schema.org', '@type': 'Organization',
+    name: 'Kringel IT Solutions', legalName: 'YungaSafe OÜ', url: `${origin}/`, email: 'info@kringelsolutions.com', description: c.description,
+    identifier: {'@type': 'PropertyValue', propertyID: 'Estonian Commercial Register code', value: '17448791'},
+    address: {'@type': 'PostalAddress', addressLocality: 'Tallinn', addressCountry: 'EE'},
+    founder: c.founders.map(f => ({'@type': 'Person', name: f.name, sameAs: f.linkedin})),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
 }
 
 function language(c, lang, privacy = false) {
   return `<nav class="language-switch" aria-label="${c.languageLabel}"><a href="${privacy ? 'privacidad.html' : 'index.html'}" lang="es" hreflang="es" ${lang === 'es' ? 'aria-current="page"' : ''}>ES<span class="sr-only"> — Español</span></a><span aria-hidden="true">/</span><a href="${privacy ? 'privacy.html' : 'en.html'}" lang="en" hreflang="en" ${lang === 'en' ? 'aria-current="page"' : ''}>EN<span class="sr-only"> — English</span></a></nav>`;
 }
 
-function footer(c) {
-  return `<footer class="site-footer container">${brand(c, c.file)}<div><p>${c.footerLine}</p><p class="footer-location">${c.footerLocation}</p></div><div class="footer-links"><a href="mailto:info@kringelsolutions.com">info@kringelsolutions.com</a><a href="${c.privacyFile}">${c.footerPrivacy}</a></div><div class="footer-bottom"><p class="footer-legal"><span>${c.legalA}</span> <span class="footer-legal-sep" aria-hidden="true">·</span> <span>${c.legalB}</span></p><span>© 2026 Kringel IT Solutions</span></div></footer>`;
+function footer(c, base = '') {
+  return `<footer class="site-footer container">${brand(c, base + c.file)}<div><p>${c.footerLine}</p><p class="footer-location">${c.footerLocation}</p></div><div class="footer-links"><a href="mailto:info@kringelsolutions.com">info@kringelsolutions.com</a><a href="${base}${c.privacyFile}">${c.footerPrivacy}</a></div><div class="footer-bottom"><p class="footer-legal"><span>${c.legalA}</span> <span class="footer-legal-sep" aria-hidden="true">·</span> <span>${c.legalB}</span></p><span>© 2026 YungaSafe OÜ</span></div></footer>`;
 }
 
 function page(c, lang) {
@@ -198,9 +214,36 @@ function privacy(c, lang) {
   return `${head(c,lang,true)}<body>${symbols}<header class="privacy-nav container">${brand(c,c.file)}${language(c,lang,true)}</header><main class="privacy-content container"><a class="text-link" href="${c.file}">${c.back}</a><h1>${c.privacyTitle}</h1><p class="privacy-intro">${c.privacyIntro}</p>${c.privacyBlocks.map(([title,text])=>`<section><h2>${title}</h2>${[].concat(text).map(t=>`<p>${fill(c,t)}</p>`).join('')}</section>`).join('')}</main>${footer(c)}</body></html>`;
 }
 
-await mkdir(new URL('./dist/', import.meta.url), {recursive:true});
+// Vercel serves this page for any missing path, so every reference is absolute.
+function notFound() {
+  const {es, en} = content;
+  return `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1d3a"><meta name="color-scheme" content="light"><meta name="robots" content="noindex">
+<title>Página no encontrada · Page not found — Kringel IT Solutions</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+</head><body>${symbols}<header class="privacy-nav container">${brand(es, '/')}</header><main class="privacy-content container"><h1>Página no encontrada</h1><p class="privacy-intro">La dirección que abriste no existe o cambió.</p><p><a class="text-link" href="/">Ir al inicio</a></p><section lang="en"><h2>Page not found</h2><p>The address you opened does not exist or has moved.</p><p><a class="text-link" href="/en.html">Go to the English home page</a></p></section></main>${footer(es, '/')}</body></html>`;
+}
+
+const pages = [['', 'privacidad.html', 'es'], ['en.html', 'privacy.html', 'en']];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${[0, 1].flatMap(kind => pages.map(page => `  <url><loc>${origin}/${page[kind]}</loc>${pages.map(alt => `<xhtml:link rel="alternate" hreflang="${alt[2]}" href="${origin}/${alt[kind]}"/>`).join('')}</url>`)).join('\n')}
+</urlset>
+`;
+const robots = `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`;
+// RFC 9116: renew Expires before it passes; verify.mjs fails when fewer than 30 days remain.
+const securityTxt = `Contact: mailto:info@kringelsolutions.com\nExpires: 2027-12-09T00:00:00Z\nPreferred-Languages: es, en\nCanonical: ${origin}/.well-known/security.txt\n`;
+
+await mkdir(new URL('./dist/.well-known/', import.meta.url), {recursive:true});
 for (const [lang,c] of Object.entries(content)) {
   await writeFile(new URL(`./dist/${c.file}`,import.meta.url),page(c,lang));
   await writeFile(new URL(`./dist/${c.privacyFile}`,import.meta.url),privacy(c,lang));
 }
-console.log('Generated Spanish and English landing pages and privacy pages.');
+await writeFile(new URL('./dist/404.html',import.meta.url),notFound());
+await writeFile(new URL('./dist/sitemap.xml',import.meta.url),sitemap);
+await writeFile(new URL('./dist/robots.txt',import.meta.url),robots);
+await writeFile(new URL('./dist/.well-known/security.txt',import.meta.url),securityTxt);
+console.log('Generated Spanish and English landing and privacy pages, 404 page, sitemap, robots.txt, and security.txt.');

@@ -23,7 +23,7 @@ npm run dev    # serve dist/ at http://127.0.0.1:4173; PORT overrides
 
 ## Checks
 
-`verify.mjs` checks all four HTML pages: language, one H1, unique IDs, working anchors and local assets, accessibility references, canonical/hreflang metadata, public copy, corporate contact, and preserved hosting identity. It also checks script syntax and the social PNG dimensions.
+`verify.mjs` checks all four HTML pages: language, one H1, unique IDs, working anchors and local assets, accessibility references, canonical/hreflang metadata, public copy, corporate contact, legal entity, registry code and seat (city only, never the street address), the Organization JSON-LD, and markup that a CSP without `unsafe-inline` allows. It also checks the 404 page, `robots.txt`, `sitemap.xml`, `security.txt` (whose `Expires` must be more than 30 days away), the security headers in `vercel.json`, script syntax, the social PNG dimensions, and preserved hosting identity.
 
 `verify-flow.mjs` exercises scroll and idle animation, frame limiting, visibility pause/resume, reduced-motion changes, and unavailable-canvas fallbacks. Use browser review for layout and disclosure changes.
 
@@ -40,3 +40,7 @@ npm run dev    # serve dist/ at http://127.0.0.1:4173; PORT overrides
 ## Deployment
 
 Vercel serves `dist/` as a static site at `https://kringelsolutions.com`, with `www` redirecting to the apex. `vercel.json` sets no framework, runs `npm run build`, and serves `dist/`; without it Vercel runs `dist/main.js` as a Node function and every request fails. The domain's DNS is managed at Hostinger: keep its MX and SPF records, which carry the corporate email. Preserve `project_id` and `static.directory` in `.openai/hosting.json`; `verify.mjs` checks them. `server.mjs` and verification scripts are development tools and are not deployed. Canonical and social URLs use `origin` in `build.mjs`; if the domain changes, update it and regenerate.
+
+`build.mjs` also generates `dist/404.html` (bilingual, absolute paths because Vercel serves it for any missing URL), `robots.txt`, `sitemap.xml`, and `.well-known/security.txt`. Renew the hard-coded `Expires` in `security.txt` yearly.
+
+`vercel.json` sends `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and a strict CSP that is still `Content-Security-Policy-Report-Only`. Once production shows no violations, including for Vercel Analytics, rename it to `Content-Security-Policy`. Pages must keep no inline scripts (except the JSON-LD data block), inline styles, or inline event handlers. `npm run dev` sends the same headers. The DMARC policy (`p=none`), CAA, and DNSSEC are managed at Hostinger, not in this repository.
