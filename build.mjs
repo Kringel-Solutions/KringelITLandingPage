@@ -54,12 +54,13 @@ export const content = {
       ['¿Qué pasa después del primer contacto?', 'Revisamos tu consulta y coordinamos una conversación para entender el desafío y evaluar si podemos ayudarte. A partir de eso, proponemos un alcance y los siguientes pasos.'],
     ],
     contactEyebrow: 'EL PRIMER PASO ES CONVERSAR', contactTitle: 'Contanos qué necesita cambiar.', contactText: 'Tu plataforma, tus procesos o una decisión que no puede seguir esperando. Empecemos por entender el problema.', emailLabel: 'Escribinos por correo', emailSubject: 'Conversemos sobre un proyecto — Kringel', contactHelp: 'Incluí el problema, cómo lo resuelven hoy y qué les gustaría mejorar. Coordinamos una conversación por correo.', mailHint: 'El botón abre tu aplicación de correo. También podés copiar la dirección.', copy: 'Copiar correo', copied: 'Correo copiado', copyError: 'No se pudo copiar. Seleccioná la dirección de correo.', bookingLabel: 'Agendar una conversación', bookingHint: 'También podés elegir un horario en nuestra agenda.',
-    footerLine: 'Decisiones claras. Avances concretos.', footerPrivacy: 'Privacidad', footerLocation: 'Colaboración remota desde Argentina y Estonia.',
+    footerLine: 'Decisiones claras. Avances concretos.', footerPrivacy: 'Privacidad', footerLocation: 'Colaboración remota desde Argentina y Estonia.', legalA: 'Kringel IT Solutions es una marca operada por YungaSafe OÜ', legalB: 'Código de registro 17448791 · Tallinn, Estonia',
     privacyTitle: 'Privacidad y contacto', privacyIntro: 'Información sobre esta web y los canales que utilizás para contactarnos.', privacyBlocks: [
+      ['Quién es responsable de tus datos', ['El responsable del tratamiento de los datos personales que recibimos a través de este sitio es YungaSafe OÜ, sociedad inscrita en el Registro Mercantil de Estonia con el código 17448791 y sede en Tallinn, Estonia. Sus datos registrales pueden consultarse en {{ARI}}. Kringel IT Solutions es una marca comercial operada por YungaSafe OÜ.', 'Contacto: {{MAIL}}']],
       ['Contacto por correo', 'Los enlaces de contacto abren tu aplicación de correo. Este sitio no envía un formulario ni guarda tu mensaje. Si nos escribís, recibimos los datos que incluyas para responder la consulta y coordinar la conversación. Evitá enviar credenciales o información confidencial en el primer contacto.'],
-      ['Servicios y enlaces externos', 'La tipografía se aloja en este sitio. Las fotos y los diagramas también se sirven desde aquí. Si abrís LinkedIn o un servicio de agenda, se aplican las condiciones y políticas de ese proveedor. El alojamiento puede procesar datos técnicos de conexión para servir y proteger la web.'],
+      ['Servicios y enlaces externos', 'La tipografía se aloja en este sitio. Las fotos y los diagramas también se sirven desde aquí. Si abrís LinkedIn, se aplican las condiciones y políticas de ese proveedor. El alojamiento puede procesar datos técnicos de conexión para servir y proteger la web.'],
       ['Medición y almacenamiento', 'Usamos Vercel Web Analytics para conocer de forma agregada cuántas visitas recibe el sitio: páginas vistas, sitio de origen, país y tipo de dispositivo. Esta medición no usa cookies ni almacenamiento local del navegador; Vercel procesa datos técnicos de la conexión para generar las estadísticas. No incorporamos analítica de marketing ni cookies de seguimiento. El idioma se identifica por la dirección de la página.'],
-      ['Consultas sobre tus datos', 'Podés escribir a info@kringelsolutions.com para consultar sobre el tratamiento de la información que nos hayas enviado o solicitar su eliminación.'],
+      ['Tus derechos', ['Usamos los datos que nos enviás para responder tu consulta y, si corresponde, preparar una propuesta. Lo hacemos a partir de tu solicitud y de nuestro interés legítimo en atender los contactos que recibimos.', 'Podés pedirnos acceso a tus datos, su rectificación o eliminación, la limitación de su uso, oponerte al tratamiento o solicitar su portabilidad, escribiendo a {{MAIL}}.', 'Si considerás que el tratamiento no cumple la normativa, podés presentar una reclamación ante la Inspección de Protección de Datos de Estonia (Andmekaitse Inspektsioon, {{AKI}}) o ante la autoridad de protección de datos de tu país.']],
     ], back: 'Volver al inicio',
   },
   en: {
@@ -114,12 +115,13 @@ export const content = {
       ['What happens after the first contact?', 'We review your inquiry and arrange a conversation to understand the challenge and explore whether we can help. From there, we propose a scope and next steps.'],
     ],
     contactEyebrow: 'THE FIRST STEP IS A CONVERSATION', contactTitle: 'Tell us what needs to change.', contactText: 'Your platform, your processes, or a decision that can’t keep waiting. Let’s start by understanding the problem.', emailLabel: 'Email us', emailSubject: 'Let’s discuss a project — Kringel', contactHelp: 'Include the problem, how you handle it today, and what you would like to improve. We’ll arrange a conversation by email.', mailHint: 'The button opens your email app. You can also copy the address.', copy: 'Copy email', copied: 'Email copied', copyError: 'Could not copy. Please select the email address.', bookingLabel: 'Schedule a conversation', bookingHint: 'You can also choose a time on our calendar.',
-    footerLine: 'Clear decisions. Practical progress.', footerPrivacy: 'Privacy', footerLocation: 'Remote collaboration from Argentina and Estonia.',
+    footerLine: 'Clear decisions. Practical progress.', footerPrivacy: 'Privacy', footerLocation: 'Remote collaboration from Argentina and Estonia.', legalA: 'Kringel IT Solutions is a brand operated by YungaSafe OÜ', legalB: 'Registry code 17448791 · Tallinn, Estonia',
     privacyTitle: 'Privacy and contact', privacyIntro: 'Information about this website and the channels you use to contact us.', privacyBlocks: [
+      ['Who is responsible for your data', ['The controller of the personal data we receive through this website is YungaSafe OÜ, a private limited company registered in the Estonian Commercial Register under registry code 17448791, with its seat in Tallinn, Estonia. Its registry details are available at {{ARI}}. Kringel IT Solutions is a trade name operated by YungaSafe OÜ.', 'Contact: {{MAIL}}']],
       ['Email contact', 'Contact links open your email app. This website does not submit a form or store your message. If you email us, we receive the information you include to respond to your inquiry and arrange a conversation. Please avoid sharing credentials or confidential information in your first message.'],
-      ['External services and links', 'Typography is hosted on this website. Photos and diagrams are served from here too. If you open LinkedIn or a scheduling service, that provider’s terms and privacy policy apply. Hosting may process technical connection data to serve and protect the website.'],
+      ['External services and links', 'Typography is hosted on this website. Photos and diagrams are served from here too. If you open LinkedIn, that provider’s terms and privacy policy apply. Hosting may process technical connection data to serve and protect the website.'],
       ['Measurement and storage', 'We use Vercel Web Analytics to see aggregate visit statistics: pages viewed, referring site, country, and device type. This measurement uses no cookies or browser local storage; Vercel processes technical connection data to produce the statistics. We do not use marketing analytics or tracking cookies. The language is identified by the page address.'],
-      ['Questions about your data', 'You can email info@kringelsolutions.com to ask about the information you have sent us or request its deletion.'],
+      ['Your rights', ['We use the data you send us to answer your enquiry and, where relevant, to prepare a proposal. We do so at your request and on the basis of our legitimate interest in responding to the enquiries we receive.', 'You can ask us for access to your data, its correction or deletion, restriction of its use, object to its processing or request its portability by writing to {{MAIL}}.', 'If you believe the processing does not comply with data protection law, you can lodge a complaint with the Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon, {{AKI}}) or with the data protection authority in your country.']],
     ], back: 'Back to home',
   },
 };
@@ -165,7 +167,7 @@ function language(c, lang, privacy = false) {
 }
 
 function footer(c) {
-  return `<footer class="site-footer container">${brand(c, c.file)}<div><p>${c.footerLine}</p><p class="footer-location">${c.footerLocation}</p></div><div class="footer-links"><a href="mailto:info@kringelsolutions.com">info@kringelsolutions.com</a><a href="${c.privacyFile}">${c.footerPrivacy}</a><span>© 2026 Kringel IT Solutions</span></div></footer>`;
+  return `<footer class="site-footer container">${brand(c, c.file)}<div><p>${c.footerLine}</p><p class="footer-location">${c.footerLocation}</p></div><div class="footer-links"><a href="mailto:info@kringelsolutions.com">info@kringelsolutions.com</a><a href="${c.privacyFile}">${c.footerPrivacy}</a></div><div class="footer-bottom"><p class="footer-legal"><span>${c.legalA}</span> <span class="footer-legal-sep" aria-hidden="true">·</span> <span>${c.legalB}</span></p><span>© 2026 Kringel IT Solutions</span></div></footer>`;
 }
 
 function page(c, lang) {
@@ -187,8 +189,13 @@ function page(c, lang) {
 </main>${footer(c)}</body></html>`;
 }
 
+function fill(c, t) {
+  const ext = (href, label) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}<span class="sr-only"> (${c.newTab})</span></a>`;
+  return t.replace('{{ARI}}', ext('https://ariregister.rik.ee/eng/company/17448791', 'ariregister.rik.ee')).replace('{{AKI}}', ext('https://www.aki.ee', 'www.aki.ee')).replaceAll('{{MAIL}}', '<a href="mailto:info@kringelsolutions.com">info@kringelsolutions.com</a>');
+}
+
 function privacy(c, lang) {
-  return `${head(c,lang,true)}<body>${symbols}<header class="privacy-nav container">${brand(c,c.file)}${language(c,lang,true)}</header><main class="privacy-content container"><a class="text-link" href="${c.file}">${c.back}</a><h1>${c.privacyTitle}</h1><p class="privacy-intro">${c.privacyIntro}</p>${c.privacyBlocks.map(([title,text])=>`<section><h2>${title}</h2><p>${text}</p></section>`).join('')}</main>${footer(c)}</body></html>`;
+  return `${head(c,lang,true)}<body>${symbols}<header class="privacy-nav container">${brand(c,c.file)}${language(c,lang,true)}</header><main class="privacy-content container"><a class="text-link" href="${c.file}">${c.back}</a><h1>${c.privacyTitle}</h1><p class="privacy-intro">${c.privacyIntro}</p>${c.privacyBlocks.map(([title,text])=>`<section><h2>${title}</h2>${[].concat(text).map(t=>`<p>${fill(c,t)}</p>`).join('')}</section>`).join('')}</main>${footer(c)}</body></html>`;
 }
 
 await mkdir(new URL('./dist/', import.meta.url), {recursive:true});

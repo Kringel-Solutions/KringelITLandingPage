@@ -58,3 +58,6 @@ main,.site-footer{position:relative;z-index:1}
  .technical-details>div{padding:20px}
 }
 @media(prefers-reduced-motion:reduce){.atmo canvas{display:none}}
+.site-footer{flex-wrap:wrap}.footer-bottom{flex-basis:100%;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 30px;font-size:14px;color:var(--body)}.footer-legal{font-size:14px}
+@media(max-width:700px){.footer-bottom{flex-direction:column;align-items:flex-start;gap:12px}.footer-legal span{display:block}.footer-legal .footer-legal-sep{display:none}}
+.privacy-content section p a{text-decoration:underline;text-underline-offset:4px}
